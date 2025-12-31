@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Generated outputs (optional)
+plots/
+summaries/
+
+# Large raw data (optional — uncomment if too large)
+# CQS_*_qubit/output_logs/
+CQS_4_qubit/qa-cqs/
+

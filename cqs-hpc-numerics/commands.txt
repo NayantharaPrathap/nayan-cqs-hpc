@@ -1,0 +1,95 @@
+to run the jobs for 3q systems:
+qsub -J 0-47 cqs_job_script.sh
+
+to submit files to HPC folder from local machine:
+scp "/Users/nayanthara/Desktop/NUS CQT RA/CQS/qa-cqs/instances_b/5_b_random_circuits.csv" nayan@atlas8:/home/svu/nayan/CQS_5_qubit/
+scp "/Users/nayanthara/Desktop/NUS CQT RA/CQS/qa-cqs/examples/benchmark/pauli U, random b/noiseless hpc/func_in_all.py" nayan@atlas8:/home/svu/nayan/CQS_3_qubit/
+
+#for 6q:
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/A_Matrix_for_HPC_All_qubits/6_qubit_data_generation_matrix_A_HPC.csv" nayan@atlas8:/home/svu/nayan/CQS_6_qubit/
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/python_files_for_each_q_HPC/6q_func_in_all_for_HPC.py" nayan@atlas8:/home/svu/nayan/CQS_6_qubit/
+
+copying shell file from local system to hpc:
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/cqs_submit.sh" nayan@atlas8:/home/svu/nayan/CQS_4_qubit/
+
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/func_in_all_hpc.py" nayan@atlas8:/home/svu/nayan/CQS_3_qubit/
+
+/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/test.py
+
+#for the 3_q_b_vector - copy to HPC:
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/new-shell.sh" nayan@atlas8:/home/svu/nayan/CQS_7_qubit/
+
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/A_Matrix_for_HPC_All_qubits/9_qubit_data_generation_matrix_A_HPC.csv" nayan@atlas8:/home/svu/nayan/CQS_9_qubit/
+
+#one-shot deletion command for files on HPC folder:
+rm parallel_array_job.e30411.* parallel_array_job.o30411.*
+
+#to save all files within a folder in hpc to local Macbook
+scp -r nayan@atlas8:/home/svu/nayan/CQS_3_qubit/output_logs/* /Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/results_from_HPC/3_qubit/
+
+#to transfer .csv files from HPC system to local system
+scp -r "nayan@atlas8:/home/svu/nayan/CQS_5_qubit/output_logs/5_*.csv" "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/results_from_HPC/5_qubit_new_results/"
+
+#to transfer the python file to the HPC - for every qubit case refer to this
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/python_files_for_each_q_HPC/9q_func_in_all_for_HPC.py" nayan@atlas8:/home/svu/nayan/CQS_9_qubit/
+
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/instances_b/8_b_random_circuits.csv" nayan@atlas8:/home/svu/nayan/CQS_8_qubit/
+
+#transfer both .sh files to HPC:
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/CQS_9_qubit-shell.sh" nayan@atlas8:/home/svu/nayan/CQS_9_qubit/
+
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/batch_submit.sh" nayan@atlas8:/home/svu/nayan/CQS_9_qubit/
+
+#to find num of .csv files in a folder:
+ls -1 *.csv | wc -l
+
+#command to submit batch_submit script:
+bash batch_submit.sh
+
+#command to submit new selected jobs - high possible conv rate:
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/high_convergence_selected_jobs/7q_selected_jobs.csv" nayan@atlas8:/home/svu/nayan/CQS_7_qubit/
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/high_convergence_selected_jobs/high_conv_jobs_7q.txt" nayan@atlas8:/home/svu/nayan/CQS_7_qubit/
+scp "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/high_convergence_selected_jobs/new_shell_script.sh" nayan@atlas8:/home/svu/nayan/CQS_7_qubit/
+
+#command to check timestamp of csv files created in the output_logs folder
+ls -lt *.csv
+
+#to count the number of lines in a .txt file (this is to check if all the converged job ids have been successfully copied to the .txt file)
+wc -l 4q_converged_job_ids.txt
+
+#for checking csv files created after a certain date:
+find . -name "*.csv" -newermt "2025-07-31" | wc -l
+
+#for checking csv files created before a certain date:
+find . -name "*.csv" ! -newermt "2025-07-31" | wc -l
+
+#for running new shell file (post selected jobs with high conv prob)
+qsub new_shell_script.sh
+
+# NOTE: for 7,8,9 qubits, we ran only upto job_id 143 since we wanted only instances until N=8
+
+#to download all .out files to local folder
+scp -r "nayan@atlas8:/home/svu/nayan/CQS_7_qubit/output_logs/*.out" "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/out_files/7-qubit"
+scp -r "nayan@atlas8:/home/svu/nayan/CQS_6_qubit/output_logs/*.out" "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/out_files/6-qubit"
+scp -r "nayan@atlas8:/home/svu/nayan/CQS_5_qubit/output_logs/*.out" "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/out_files/5-qubit"
+scp -r "nayan@atlas8:/home/svu/nayan/CQS_4_qubit/output_logs/*.out" "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/out_files/4-qubit"
+scp -r "nayan@atlas8:/home/svu/nayan/CQS_3_qubit/output_logs/*.out" "/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/out_files/3-qubit"
+
+#copy instances created after a certain date from the HPC to the local folder
+ssh nayan@atlas8 "cd /home/svu/nayan/CQS_5_qubit/output_logs && find . -name '*.csv' -newermt '2025-07-20'" \
+| rsync -av --files-from=- nayan@atlas8:/home/svu/nayan/CQS_4_qubit/output_logs/ \
+"/Users/nayanthara/Desktop/NUS CQT RA/Code/Sorting_Instances/results_from_HPC/5_qubit_results/"
+
+#### Noisy commands:
+
+#to copy large folders to HPC directory (for copying the cqs library from the qa-cqs repo)
+rsync -avz "/Users/nayanthara/Desktop/NUS CQT RA/CQS/qa-cqs/cqs" "nayan@atlas8:/home/svu/nayan/CQS_4_qubit/" 
+
+- why should we use rsync:
+-a → archive mode (preserves permissions, symlinks, timestamps).
+-v → verbose (shows progress).
+-z → compression (faster for big files).
+rsync is handy if you’ll need to re-copy later — it only transfers differences.
+
+#to copy small folders:
+scp -r ~/4_qubit_results nayanthara@hpc.server.edu:/home/nayanthara/projects/ - sample command

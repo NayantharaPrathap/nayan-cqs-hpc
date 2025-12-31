@@ -1,0 +1,14 @@
+      ======================================================================================
+     Resource Usage on 2025-05-27 01:13:19.733194:
+     JobId: 87396[169].venus01  				 Project: _pbs_project_default 
+     Submission Host: atlas8-c01 
+     Exit Status: 0
+     NCPUs Requested: 48 				 NCPUs Used: 48
+     Memory Requested: 8gb 				 Memory Used: 430732kb 
+     Vmem Used: 3678028kb
+     CPU Time Used: 00:43:11 
+     Walltime requested: 01:00:00 			 Walltime Used: 00:45:06
+     Submit Time:  Thu May 22 15:01:30 2025 		 Start Time: Tue May 27 00:28:13 2025 
+     End Time: Tue May 27 01:13:19 2025 
+     Execution Nodes Used: (cnode-33-43-35:ncpus=12:mem=2097152kb)+(cnode-33-43-38:ncpus=12:mem=2097152kb)+(cnode-33-43-38:ncpus=12:mem=2097152kb)+(cnode-33-43-38:ncpus=12:mem=2097152kb)
+     ======================================================================================
