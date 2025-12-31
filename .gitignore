@@ -17,3 +17,10 @@ summaries/
 # CQS_*_qubit/output_logs/
 CQS_4_qubit/qa-cqs/
 
+# HPC logs / scheduler artifacts (do not version)
+**/parallel_run_job.*
+**/*.pbs
+**/*.out
+**/*.err
+**/slurm-*.out
+**/output_logs/
